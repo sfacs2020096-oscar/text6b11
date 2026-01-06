@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>誠信書局 -朱幸怡 </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 自定义 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F3460', // 诚信深蓝（主色）
+                        secondary: '#E94560', // 点睛红
+                        gold: '#D4AF37', // 鎏金（细节色）
+                        gray: {
+                            100: '#F8F9FA',
+                            200: '#E9ECEF',
+                            300: '#DEE2E6',
+                            800: '#343A40',
+                            900: '#212529'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Noto Serif TC', 'serif'] // 贴合书店书法质感
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.8s ease-out forwards'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .glassmorphism {
+                @apply bg-white/10 backdrop-blur-lg border border-white/20 shadow-xl;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 hover:border-gold;
+            }
+            .ai-gradient {
+                @apply bg-gradient-to-r from-primary to-primary/70;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            .nav-active {
+                @apply border-l-4 border-gold text-gold bg-primary/80;
+            }
+            .rule-card {
+                @apply bg-white rounded-xl border border-gray-200 p-5 mb-6 card-hover;
+            }
+            .announce-card {
+                @apply bg-white rounded-xl border border-gray-200 p-4 mb-4 card-hover flex justify-between items-center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans text-gray-800 overflow-x-hidden">
+    <!-- 顶部导航栏（用户专属状态栏） -->
+    <header class="ai-gradient text-white fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fa fa-book text-2xl text-gold animate-pulse-slow"></i>
+                <h1 class="text-xl md:text-2xl font-bold text-shadow">誠信書局</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <img src="https://picsum.photos/id/1027/40/40" alt="用戶頭像" class="w-8 h-8 rounded-full object-cover border-2 border-gold">
+                    <span class="hidden md:inline-block font-medium">書局用戶</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体布局（侧边栏 + 主内容区） -->
+    <div class="flex pt-16">
+        <!-- 侧边导航栏（简化，适配普通用户） -->
+        <aside class="w-16 md:w-64 h-[calc(100vh-4rem)] fixed left-0 top-16 bg-gray-900 text-white glassmorphism transition-all duration-300">
+            <nav class="flex flex-col h-full py-6">
+                <a href="#home" class="nav-active flex items-center gap-3 px-4 py-3 mb-2">
+                    <i class="fa fa-home text-lg w-6 text-center"></i>
+                    <span class="hidden md:inline-block">首頁</span>
+                </a>
+                <a href="#rules" class="flex items-center gap-3 px-4 py-3 mb-2 hover:bg-primary/50 transition-colors">
+                    <i class="fa fa-list-alt text-lg w-6 text-center"></i>
+                    <span class="hidden md:inline-block">書局規則</span>
+                </a>
+                <a href="#announces" class="flex items-center gap-3 px-4 py-3 mb-2 hover:bg-primary/50 transition-colors">
+                    <i class="fa fa-bullhorn text-lg w-6 text-center"></i>
+                    <span class="hidden md:inline-block">最新公告</span>
+                </a>
+                <a href="#books" class="flex items-center gap-3 px-4 py-3 mb-2 hover:bg-primary/50 transition-colors">
+                    <i class="fa fa-book text-lg w-6 text-center"></i>
+                    <span class="hidden md:inline-block">圖書目錄</span>
+                </a>
+                <div class="mt-auto">
+                    <a href="#user-center" class="flex items-center gap-3 px-4 py-3 hover:bg-primary/50 transition-colors">
+                        <i class="fa fa-user text-lg w-6 text-center"></i>
+                        <span class="hidden md:inline-block">個人中心</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="ml-16 md:ml-64 w-full p-4 md:p-6 pb-20">
+            <!-- 1. 首頁 -->
+            <section id="home" class="animate-fade-in">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-primary">歡迎光臨誠信書局</h2>
+                    <span class="text-sm text-gray-500">今日營業時間：9:00 - 21:00</span>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 p-4 md:p-6 card-hover">
+                    <p class="text-gray-600 text-center text-lg">以誠立身，以信傳書 | 這裡有海量圖書，伴你度過每一段閱讀時光</p>
+                    <div class="mt-4 flex justify-center">
+                        <img src="https://picsum.photos/id/24/800/300" alt="書局全景" class="rounded-lg w-full max-w-4xl object-cover">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 專屬規則展示UI（核心新增） -->
+            <section id="rules" class="mt-12 animate-fade-in" style="animation-delay: 0.2s; opacity: 0;">
+                <h2 class="text-2xl font-bold text-primary mb-6">📜 誠信書局 專用規則</h2>
+                <div class="rule-card">
+                    <h3 class="font-bold text-lg text-primary mb-3 flex items-center gap-2">
+                        <i class="fa fa-shield text-gold"></i> 入店閱讀規則
+                    </h3>
+                    <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                        <li>入店請保持安靜，勿大聲喧嘩，尊重他人閱讀環境。</li>
+                        <li>圖書閱讀時請輕拿輕放，勿塗畫、折頁、撕毀書頁。</li>
+                        <li>未購買的圖書不得帶出閱讀區，如需帶出請前往收銀台結賬。</li>
+                        <li>閱讀完畢後，請將圖書放回原位或交由工作人員整理。</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <h3 class="font-bold text-lg text-primary mb-3 flex items-center gap-2">
+                        <i class="fa fa-shopping-cart text-gold"></i> 購書退換規則
+                    </h3>
+                    <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                        <li>圖書購買後7日內，包裝完好、無塗畫損壞，可憑購書憑證退換。</li>
+                        <li>打折、特價圖書一律不支持退換，購買前請仔細核對。</li>
+                        <li>書頁缺頁、印刷失誤等質量問題，可無條件換貨或退款。</li>
+                        <li>會員購書享受退換貨優先處理權，並可享受免郵換貨服務。</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <h3 class="font-bold text-lg text-primary mb-3 flex items-center gap-2">
+                        <i class="fa fa-users text-gold"></i> 會員權益規則
+                    </h3>
+                    <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                        <li>會員可享受圖書8.5折優惠，生日當月享受7.5折特惠。</li>
+                        <li>累計消費滿1000元升級黃金會員，滿5000元升級白金會員。</li>
+                        <li>會員每月可免費參加1場書局讀書分享會，優先報名特邀活動。</li>
+                        <li>白金會員可享受圖書預訂、免費包裝、上門送書等专属服務。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 3. 公告區域（帶密碼上傳功能，核心新增） -->
+            <section id="announces" class="mt-12 animate-fade-in" style="animation-delay: 0.4s; opacity: 0;">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-primary">📢 誠信書局 最新公告</h2>
+                    <!-- 上傳公告按鈕 -->
+                    <button id="uploadAnnBtn" class="ai-gradient text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2 hover:bg-primary/90 transition-colors">
+                        <i class="fa fa-upload"></i> 上傳公告
+                    </button>
+                </div>
+
+                <!-- 公告列表 -->
+                <div class="mb-8">
+                    <div class="announce-card">
+                        <div>
+                            <h4 class="font-semibold text-primary">【會員福利】1月讀書分享會報名啟動</h4>
+                            <p class="text-xs text-gray-500 mt-1">發布時間：2026-01-06</p>
+                        </div>
+                        <span class="text-gold text-sm">最新</span>
+                    </div>
+                    <div class="announce-card">
+                        <div>
+                            <h4 class="font-semibold text-primary">【特價活動】文學小說專區5折起特惠</h4>
+                            <p class="text-xs text-gray-500 mt-1">發布時間：2026-01-01</p>
+                        </div>
+                        <span class="text-gray-500 text-sm">熱門</span>
+                    </div>
+                    <div class="announce-card">
+                        <div>
+                            <h4 class="font-semibold text-primary">【營業調整】春節期間營業時間通知</h4>
+                            <p class="text-xs text-gray-500 mt-1">發布時間：2025-12-28</p>
+                        </div>
+                        <span class="text-gray-400 text-sm">普通</span>
+                    </div>
+                </div>
+
+                <!-- 公告上傳彈窗（默認隐藏，密碼6b11） -->
+                <div id="announceModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+                    <div class="bg-white rounded-xl p-6 w-full max-w-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-primary">上傳書局公告</h3>
+                            <button id="closeModal" class="text-gray-500 hover:text-secondary transition-colors">
+                                <i class="fa fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        <!-- 密碼驗證 -->
+                        <div class="mb-4">
+                            <label class="block text-sm text-gray-600 mb-2">驗證密碼</label>
+                            <input type="password" id="announcePwd" placeholder="請輸入上傳密碼" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-gold">
+                            <p class="text-xs text-red-500 mt-1 hidden" id="pwdError">密碼錯誤，請輸入正確密碼（6b11）</p>
+                        </div>
+                        <!-- 公告內容 -->
+                        <div class="mb-4 hidden" id="announceForm">
+                            <label class="block text-sm text-gray-600 mb-2">公告標題</label>
+                            <input type="text" id="announceTitle" placeholder="請輸入公告標題" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-gold mb-4">
+                            <label class="block text-sm text-gray-600 mb-2">公告內容</label>
+                            <textarea id="announceContent" rows="4" placeholder="請輸入公告詳細內容" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-gold"></textarea>
+                        </div>
+                        <!-- 按鈕區 -->
+                        <div class="flex gap-3 mt-4">
+                            <button id="verifyPwd" class="ai-gradient text-white px-4 py-2 rounded-lg flex-1 hover:bg-primary/90 transition-colors">
+                                驗證密碼
+                            </button>
+                            <button id="submitAnnounce" class="bg-gold text-white px-4 py-2 rounded-lg flex-1 hover:bg-gold/90 transition-colors hidden">
+                                確認上傳
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 圖書目錄（簡潔展示） -->
+            <section id="books" class="mt-12 animate-fade-in" style="animation-delay: 0.6s; opacity: 0;">
+                <h2 class="text-2xl font-bold text-primary mb-6">📚 圖書分類目錄</h2>
+                <div class="bg-white rounded-xl border border-gray-200 p-4 card-hover">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="text-center p-3 border-b md:border-b-0 md:border-r border-gray-200">
+                            <h4 class="font-semibold text-primary">文學小說</h4>
+                            <p class="text-sm text-gray-500">528本</p>
+                        </div>
+                        <div class="text-center p-3 border-b md:border-b-0 md:border-r border-gray-200">
+                            <h4 class="font-semibold text-primary">商業管理</h4>
+                            <p class="text-sm text-gray-500">316本</p>
+                        </div>
+                        <div class="text-center p-3 border-b md:border-b-0 md:border-r border-gray-200">
+                            <h4 class="font-semibold text-primary">少兒繪本</h4>
+                            <p class="text-sm text-gray-500">472本</p>
+                        </div>
+                        <div class="text-center p-3">
+                            <h4 class="font-semibold text-primary">科普讀物</h4>
+                            <p class="text-sm text-gray-500">289本</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. 個人中心 -->
+            <section id="user-center" class="mt-12 animate-fade-in" style="animation-delay: 0.8s; opacity: 0;">
+                <h2 class="text-2xl font-bold text-primary mb-6">👤 個人中心</h2>
+                <div class="bg-white rounded-xl border border-gray-200 p-4 card-hover">
+                    <p class="text-gray-600">個人訂單、會員積分、閱讀記錄等信息（點擊查看詳情）</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 頁腳 -->
+    <footer class="ai-gradient text-white text-center py-3 mt-10 fixed bottom-0 left-16 md:left-64 right-0 text-sm">
+        <p>誠信書局 © 2026 | 以誠守信 · 傳遞書香 · 溫暖同行</p>
+    </footer>
+
+    <!-- JS 邏輯（公告上傳+密碼驗證+動畫+交互） -->
+    <script>
+        // 等待頁面加載完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 公告彈窗相關元素
+            const uploadAnnBtn = document.getElementById('uploadAnnBtn');
+            const announceModal = document.getElementById('announceModal');
+            const closeModal = document.getElementById('closeModal');
+            const verifyPwd = document.getElementById('verifyPwd');
+            const announcePwd = document.getElementById('announcePwd');
+            const pwdError = document.getElementById('pwdError');
+            const announceForm = document.getElementById('announceForm');
+            const submitAnnounce = document.getElementById('submitAnnounce');
+
+            // 打開彈窗
+            uploadAnnBtn.addEventListener('click', () => {
+                announceModal.classList.remove('hidden');
+                announcePwd.value = '';
+                pwdError.classList.add('hidden');
+                announceForm.classList.add('hidden');
+                submitAnnounce.classList.add('hidden');
+                verifyPwd.classList.remove('hidden');
+            });
+
+            // 關閉彈窗
+            closeModal.addEventListener('click', () => {
+                announceModal.classList.add('hidden');
+            });
+
+            // 點擊彈窗外層關閉
+            announceModal.addEventListener('click', (e) => {
+                if (e.target === announceModal) announceModal.classList.add('hidden');
+            });
+
+            // 密碼驗證（正確密碼6b11）
+            verifyPwd.addEventListener('click', () => {
+                const pwd = announcePwd.value.trim();
+                if (pwd === '6b11') {
+                    pwdError.classList.add('hidden');
+                    announceForm.classList.remove('hidden');
+                    submitAnnounce.classList.remove('hidden');
+                    verifyPwd.classList.add('hidden');
+                } else {
+                    pwdError.classList.remove('hidden');
+                }
+            });
+
+            // 提交公告（模擬上傳）
+            submitAnnounce.addEventListener('click', () => {
+                const title = document.getElementById('announceTitle').value.trim();
+                const content = document.getElementById('announceContent').value.trim();
+                if (title && content) {
+                    alert('公告上傳成功！');
+                    announceModal.classList.add('hidden');
+                    document.getElementById('announceTitle').value = '';
+                    document.getElementById('announceContent').value = '';
+                } else {
+                    alert('請填寫完整公告標題和內容');
+                }
+            });
+
+            // 導航欄點擊激活
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    navLinks.forEach(l => l.classList.remove('nav-active'));
+                    this.classList.add('nav-active');
+                    e.preventDefault();
+                    // 滾動到對應區域
+                    const target = document.querySelector(this.getAttribute('href'));
+                    target.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // 動畫觸發（滾動時顯示）
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
